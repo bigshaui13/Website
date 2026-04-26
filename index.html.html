@@ -1,0 +1,1171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Two Worlds, One Phone — A WRT 002 Multi-Modal Argument</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,700;1,400;1,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0f0f0f;
+    --bg-elev: #1a1a1a;
+    --text: #f5f2eb;
+    --text-dim: #8a8780;
+    --accent: #e63946;
+    --amber: #f4a261;
+    --cool: #6c7b8a;
+    --serif: 'Lora', Georgia, serif;
+    --sans: 'Inter', system-ui, sans-serif;
+    --mono: 'Inter', system-ui, sans-serif;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-weight: 300;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ================== SCROLL PROGRESS BAR ================== */
+  .progress {
+    position: fixed;
+    top: 0; left: 0;
+    width: 0%;
+    height: 3px;
+    background: var(--accent);
+    z-index: 1000;
+    transition: width 0.1s linear;
+  }
+
+  /* ================== SECTION BASE ================== */
+  section {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4rem 2rem;
+    position: relative;
+  }
+
+  .container {
+    max-width: 1200px;
+    width: 100%;
+  }
+
+  /* ================== FADE IN ON SCROLL ================== */
+  .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 1.2s ease, transform 1.2s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .reveal.delay-1 { transition-delay: 0.2s; }
+  .reveal.delay-2 { transition-delay: 0.4s; }
+  .reveal.delay-3 { transition-delay: 0.6s; }
+  .reveal.delay-4 { transition-delay: 0.8s; }
+
+  /* ================== COVER ================== */
+  #cover {
+    background: var(--bg);
+    flex-direction: column;
+    text-align: center;
+    overflow: hidden;
+  }
+
+  .cover-kicker {
+    font-family: var(--sans);
+    font-size: 0.85rem;
+    color: var(--accent);
+    margin-bottom: 2rem;
+    font-style: italic;
+  }
+
+  .cover-title {
+    font-family: var(--serif);
+    font-size: clamp(2.5rem, 8vw, 6rem);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    margin-bottom: 1.5rem;
+  }
+
+  .cover-title .accent { color: var(--accent); font-style: italic; font-weight: 700; }
+
+  .cover-subtitle {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: clamp(1.1rem, 2vw, 1.6rem);
+    color: var(--text-dim);
+    font-weight: 400;
+    max-width: 720px;
+    margin: 0 auto 3rem;
+  }
+
+  .cover-byline {
+    font-family: var(--sans);
+    font-size: 0.85rem;
+    color: var(--text-dim);
+  }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: var(--sans);
+    font-size: 0.85rem;
+    color: var(--text-dim);
+    font-style: italic;
+    animation: bounce 2s ease infinite;
+  }
+
+  @keyframes bounce {
+    0%, 100% { transform: translateX(-50%) translateY(0); opacity: 0.4; }
+    50% { transform: translateX(-50%) translateY(8px); opacity: 1; }
+  }
+
+  /* ================== PHONES MOCKUP ================== */
+  .phones {
+    display: flex;
+    justify-content: center;
+    gap: 3rem;
+    margin: 3rem 0;
+    flex-wrap: wrap;
+  }
+
+  .phone {
+    width: 200px;
+    height: 400px;
+    background: #000;
+    border-radius: 28px;
+    padding: 8px;
+    border: 2px solid #333;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .phone-screen {
+    width: 100%;
+    height: 100%;
+    border-radius: 22px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    background: #0a0a0a;
+  }
+
+  .phone-label {
+    position: absolute;
+    top: -1.8rem;
+    left: 0;
+    right: 0;
+    text-align: center;
+    font-family: var(--sans);
+    font-size: 0.8rem;
+    color: var(--text-dim);
+    font-style: italic;
+  }
+
+  .feed-card {
+    background: #1a1a1a;
+    margin: 4px;
+    border-radius: 8px;
+    padding: 10px;
+    font-size: 0.65rem;
+    line-height: 1.5;
+    flex-shrink: 0;
+    animation: feedScroll 25s linear infinite;
+  }
+
+  @keyframes feedScroll {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(-300px); }
+  }
+
+  .feed-emoji { font-size: 1.4rem; margin-bottom: 4px; }
+  .feed-title { font-weight: 500; color: var(--text); margin-bottom: 2px; }
+  .feed-meta { color: var(--text-dim); font-size: 0.55rem; }
+
+  /* ================== HOOK SECTION ================== */
+  #hook {
+    background: var(--bg);
+  }
+
+  .hook-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+  }
+
+  @media (max-width: 768px) {
+    .hook-layout { grid-template-columns: 1fr; }
+  }
+
+  .hook-text p {
+    font-family: var(--serif);
+    font-size: clamp(1.4rem, 2.5vw, 2.2rem);
+    font-weight: 400;
+    line-height: 1.4;
+    margin-bottom: 1.5rem;
+    max-width: 560px;
+  }
+
+  .hook-text p.emphasis {
+    font-weight: 900;
+    color: var(--accent);
+    font-style: italic;
+  }
+
+  .hook-text p.final {
+    font-size: clamp(1.6rem, 3vw, 2.8rem);
+    font-weight: 700;
+  }
+
+  /* ================== YOU SECTION ================== */
+  #you {
+    background: var(--bg-elev);
+    text-align: center;
+  }
+
+  .you-hook {
+    font-family: var(--serif);
+    font-size: clamp(2rem, 5.5vw, 4.5rem);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+    margin-bottom: 2rem;
+  }
+
+  .you-hook .question {
+    display: block;
+    color: var(--text-dim);
+    font-style: italic;
+    font-weight: 400;
+    font-size: 0.6em;
+    margin-bottom: 1rem;
+  }
+
+  .you-hook .answer {
+    color: var(--accent);
+  }
+
+  .you-body {
+    max-width: 720px;
+    margin: 3rem auto 0;
+    font-family: var(--serif);
+    font-size: clamp(1.2rem, 2vw, 1.6rem);
+    line-height: 1.6;
+    color: var(--text-dim);
+  }
+
+  .you-body p { margin-bottom: 1.5rem; }
+
+  .you-body .strong {
+    color: var(--text);
+    font-weight: 700;
+  }
+
+  /* ================== DATA SECTION ================== */
+  #data {
+    background: var(--bg);
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .data-hook {
+    font-family: var(--sans);
+    font-size: 0.95rem;
+    color: var(--accent);
+    margin-bottom: 2rem;
+    font-style: italic;
+  }
+
+  .big-number {
+    font-family: var(--serif);
+    font-size: clamp(6rem, 18vw, 14rem);
+    font-weight: 700;
+    line-height: 0.95;
+    color: var(--text);
+    letter-spacing: -0.03em;
+  }
+
+  .big-number .unit {
+    font-size: 0.3em;
+    color: var(--text-dim);
+    font-weight: 400;
+    font-style: italic;
+    margin-left: 0.2em;
+  }
+
+  .data-sub {
+    font-family: var(--serif);
+    font-size: clamp(1.3rem, 2.5vw, 2rem);
+    font-style: italic;
+    color: var(--text);
+    margin: 2rem auto 3rem;
+    max-width: 720px;
+    line-height: 1.4;
+  }
+
+  .quote-block {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 2.5rem;
+    border-left: 3px solid var(--accent);
+    text-align: left;
+    background: var(--bg-elev);
+  }
+
+  .quote-block .quote {
+    font-family: var(--serif);
+    font-size: clamp(1.3rem, 2vw, 1.8rem);
+    font-weight: 400;
+    line-height: 1.5;
+    margin-bottom: 1rem;
+  }
+
+  .quote-block .cite {
+    font-family: var(--sans);
+    font-size: 0.85rem;
+    color: var(--text-dim);
+    font-style: italic;
+  }
+
+  /* ================== TURN SECTION ================== */
+  #turn {
+    background: var(--accent);
+    color: #0f0f0f;
+    text-align: center;
+  }
+
+  .turn-text {
+    font-family: var(--serif);
+    font-weight: 700;
+    font-size: clamp(2rem, 5vw, 4rem);
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+  }
+
+  .turn-text .strike {
+    display: block;
+    font-style: italic;
+    font-weight: 400;
+    opacity: 0.7;
+    font-size: 0.6em;
+    margin-bottom: 1rem;
+  }
+
+  .turn-text .punch {
+    display: block;
+    margin-top: 1rem;
+  }
+
+  /* ================== PROTOTYPE FOOTER ================== */
+  #footer-proto {
+    background: var(--bg);
+    text-align: center;
+    min-height: 40vh;
+  }
+
+  .proto-note {
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    letter-spacing: 0.15em;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+
+  .proto-msg {
+    font-family: var(--serif);
+    font-size: clamp(1.2rem, 2vw, 1.6rem);
+    color: var(--text);
+    max-width: 640px;
+    margin: 0 auto;
+    font-style: italic;
+    line-height: 1.5;
+  }
+
+  /* ================== SECTION 6: FIX (DSA) ================== */
+  #fix { background: var(--bg); }
+
+  .fix-layout {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+  }
+
+  @media (max-width: 768px) {
+    .fix-layout { grid-template-columns: 1fr; }
+  }
+
+  .kicker {
+    font-family: var(--sans);
+    font-size: 0.95rem;
+    color: var(--accent);
+    margin-bottom: 1.5rem;
+    font-style: italic;
+  }
+
+  .fix-title {
+    font-family: var(--serif);
+    font-size: clamp(1.8rem, 4vw, 3.2rem);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+    margin-bottom: 2rem;
+  }
+
+  .fix-title .muted {
+    color: var(--text-dim);
+    font-style: italic;
+    font-weight: 400;
+  }
+
+  .fix-text p {
+    font-family: var(--serif);
+    font-size: clamp(1.1rem, 1.8vw, 1.4rem);
+    line-height: 1.6;
+    color: var(--text-dim);
+    margin-bottom: 1.5rem;
+  }
+
+  .fix-list {
+    list-style: none;
+    margin: 1.5rem 0;
+    padding: 0;
+  }
+
+  .fix-list li {
+    font-family: var(--sans);
+    font-size: clamp(1rem, 1.3vw, 1.15rem);
+    color: var(--text);
+    padding: 0.6rem 0 0.6rem 2rem;
+    border-left: 2px solid var(--amber);
+    margin-bottom: 0.5rem;
+    margin-left: 0;
+    list-style: none;
+  }
+
+  .fix-text p.closer {
+    font-family: var(--serif);
+    color: var(--text);
+    font-weight: 700;
+    font-size: clamp(1.2rem, 2vw, 1.6rem);
+    margin-top: 2rem;
+  }
+
+  .fix-visual {
+    display: flex;
+    justify-content: center;
+  }
+
+  .fix-visual svg {
+    width: 100%;
+    max-width: 440px;
+    height: auto;
+  }
+
+  /* ================== SECTION 7: ME (FRESHMAN) ================== */
+  #me {
+    background: var(--bg-elev);
+    text-align: center;
+  }
+
+  .me-q {
+    font-family: var(--serif);
+    font-weight: 700;
+    font-size: clamp(2rem, 5.5vw, 4.5rem);
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+  }
+
+  .me-q .setup {
+    display: block;
+    color: var(--text-dim);
+    font-style: italic;
+    font-weight: 400;
+    font-size: 0.55em;
+    line-height: 1.4;
+  }
+
+  .me-q .punch {
+    display: block;
+    color: var(--accent);
+    margin-top: 2rem;
+  }
+
+  /* ================== SECTION 8 + 9: STEPS ================== */
+  #step1 { background: var(--bg); }
+  #step2 { background: var(--bg-elev); }
+
+  .step-layout {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+  }
+
+  .step-layout.reverse {
+    grid-template-columns: 1fr 1.1fr;
+  }
+
+  @media (max-width: 768px) {
+    .step-layout, .step-layout.reverse {
+      grid-template-columns: 1fr;
+    }
+    .step-layout.reverse .step-visual { order: 2; }
+    .step-layout.reverse .step-text { order: 1; }
+  }
+
+  .step-number {
+    font-family: var(--serif);
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--accent);
+    line-height: 1;
+    margin-bottom: 0.5rem;
+    font-style: italic;
+  }
+
+  .step-title {
+    font-family: var(--serif);
+    font-size: clamp(1.7rem, 3.5vw, 2.8rem);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+    margin-bottom: 2rem;
+  }
+
+  .step-text p {
+    font-family: var(--serif);
+    font-size: clamp(1.1rem, 1.7vw, 1.3rem);
+    line-height: 1.65;
+    color: var(--text-dim);
+    margin-bottom: 1.5rem;
+  }
+
+  .step-text p .strong {
+    color: var(--text);
+    font-weight: 700;
+  }
+
+  .step-text p.highlight {
+    color: var(--text);
+    font-style: italic;
+    border-left: 3px solid var(--accent);
+    padding-left: 1.5rem;
+    font-size: clamp(1.15rem, 1.8vw, 1.4rem);
+    line-height: 1.55;
+  }
+
+  /* Form mockup (Step 1 visual) */
+  .form-mockup {
+    background: #fafaf7;
+    color: #1a1a1a;
+    border-radius: 12px;
+    overflow: hidden;
+    max-width: 420px;
+    margin: 0 auto;
+    box-shadow: 0 30px 60px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,255,255,0.05);
+    font-family: var(--sans);
+  }
+
+  .form-header {
+    background: #e8e6e0;
+    padding: 0.75rem 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    border-bottom: 1px solid #d4d2cc;
+  }
+
+  .form-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #c4c2bc;
+  }
+
+  .form-url {
+    margin-left: 1rem;
+    font-family: var(--sans);
+    font-size: 0.75rem;
+    color: #6c6a64;
+    flex: 1;
+    text-align: center;
+  }
+
+  .form-body { padding: 1.5rem 1.5rem 2rem; }
+
+  .form-title {
+    font-family: var(--serif);
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 0.25rem;
+  }
+
+  .form-sub {
+    font-size: 0.8rem;
+    color: #6c6a64;
+    margin-bottom: 1.5rem;
+  }
+
+  .form-q {
+    margin-bottom: 1.5rem;
+    padding: 1rem;
+    background: white;
+    border-left: 3px solid var(--accent);
+    border-radius: 4px;
+  }
+
+  .form-q-num {
+    font-family: var(--sans);
+    font-size: 0.75rem;
+    color: var(--accent);
+    font-weight: 600;
+    margin-bottom: 0.4rem;
+  }
+
+  .form-q-text {
+    font-size: 0.9rem;
+    line-height: 1.4;
+    margin-bottom: 0.8rem;
+    font-weight: 500;
+  }
+
+  .form-options { display: flex; flex-direction: column; gap: 0.4rem; }
+
+  .form-opt {
+    font-size: 0.85rem;
+    color: #4a4842;
+    padding: 0.3rem 0.5rem;
+    border-radius: 4px;
+  }
+
+  .form-opt.selected {
+    background: rgba(230, 57, 70, 0.1);
+    color: var(--accent);
+    font-weight: 500;
+  }
+
+  /* Poster mockup (Step 2 visual) */
+  .poster-mockup {
+    background: #0a0a0a;
+    border: 1px solid #2a2a2a;
+    padding: 2.5rem 2rem;
+    max-width: 360px;
+    margin: 0 auto;
+    box-shadow: 0 30px 60px rgba(0,0,0,0.6);
+    position: relative;
+  }
+
+  .poster-tag {
+    font-family: var(--sans);
+    font-size: 0.75rem;
+    color: var(--accent);
+    margin-bottom: 1.5rem;
+    font-weight: 600;
+  }
+
+  .poster-title {
+    font-family: var(--serif);
+    font-size: 2.6rem;
+    font-weight: 700;
+    line-height: 1.05;
+    color: var(--text);
+    letter-spacing: -0.02em;
+    margin-bottom: 1.5rem;
+  }
+
+  .poster-week {
+    color: var(--accent);
+    font-style: italic;
+    font-weight: 700;
+  }
+
+  .poster-line {
+    height: 2px;
+    background: var(--accent);
+    width: 60px;
+    margin-bottom: 1.5rem;
+  }
+
+  .poster-events {
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .poster-event {
+    display: grid;
+    grid-template-columns: 50px 1fr;
+    gap: 1rem;
+    align-items: baseline;
+    padding-bottom: 0.6rem;
+    border-bottom: 1px solid #1a1a1a;
+  }
+
+  .poster-event .day {
+    font-family: var(--sans);
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--amber);
+  }
+
+  .poster-event .event {
+    font-family: var(--sans);
+    font-size: 0.85rem;
+    color: var(--text-dim);
+    line-height: 1.4;
+  }
+
+  .poster-foot {
+    font-family: var(--sans);
+    font-size: 0.8rem;
+    color: var(--text-dim);
+    text-align: center;
+    font-style: italic;
+  }
+
+  /* ================== SECTION 10: CLOSE ================== */
+  #close {
+    background: var(--bg);
+    text-align: center;
+    flex-direction: column;
+    padding: 6rem 2rem 3rem;
+  }
+
+  .close-text {
+    max-width: 720px;
+    margin: 0 auto 4rem;
+  }
+
+  .close-text p {
+    font-family: var(--serif);
+    font-size: clamp(1.3rem, 2.3vw, 1.9rem);
+    line-height: 1.5;
+    color: var(--text-dim);
+    margin-bottom: 0.8rem;
+  }
+
+  .close-text p.italic {
+    font-style: italic;
+    color: var(--amber);
+  }
+
+  .close-text p.strikethrough {
+    color: var(--text);
+    font-weight: 700;
+  }
+
+  .close-final {
+    max-width: 800px;
+    margin: 0 auto 4rem;
+  }
+
+  .close-final-line {
+    font-family: var(--serif);
+    font-size: clamp(1.2rem, 2vw, 1.6rem);
+    color: var(--text-dim);
+    font-style: italic;
+    margin-bottom: 0.5rem;
+  }
+
+  .close-final-punch {
+    font-family: var(--serif);
+    font-size: clamp(2rem, 5vw, 4rem);
+    font-weight: 700;
+    color: var(--accent);
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+    font-style: italic;
+  }
+
+  .close-credit {
+    border-top: 1px solid #2a2a2a;
+    padding-top: 2rem;
+    max-width: 720px;
+    margin: 0 auto;
+  }
+
+  .credit-line {
+    font-family: var(--sans);
+    font-size: 0.85rem;
+    color: var(--text);
+    margin-bottom: 0.8rem;
+  }
+
+  .credit-sources {
+    font-family: var(--sans);
+    font-size: 0.75rem;
+    color: var(--text-dim);
+    line-height: 1.7;
+    font-style: italic;
+  }
+</style>
+</head>
+<body>
+
+<div class="progress" id="progress"></div>
+
+<!-- ========== SECTION 1: COVER ========== -->
+<section id="cover">
+  <div class="container">
+    <div class="cover-kicker reveal visible">A Multi-Modal Argument · WRT 002 · Spring 2026</div>
+
+    <h1 class="cover-title reveal visible delay-1">
+      Two Worlds,<br>
+      <span class="accent">One Phone.</span>
+    </h1>
+
+    <p class="cover-subtitle reveal visible delay-2">
+      How an algorithm built a version of reality just for you —<br>
+      and never told you it was happening.
+    </p>
+
+    <div class="phones reveal visible delay-3">
+      <div class="phone">
+        <div class="phone-label">DOUYIN · 中国</div>
+        <div class="phone-screen">
+          <div class="feed-card"><div class="feed-emoji">🥟</div><div class="feed-title">家常菜教程</div><div class="feed-meta">2.4M views</div></div>
+          <div class="feed-card"><div class="feed-emoji">💃</div><div class="feed-title">广场舞大妈</div><div class="feed-meta">890K views</div></div>
+          <div class="feed-card"><div class="feed-emoji">📺</div><div class="feed-title">明星八卦</div><div class="feed-meta">1.2M views</div></div>
+          <div class="feed-card"><div class="feed-emoji">🏮</div><div class="feed-title">春节回家 vlog</div><div class="feed-meta">3.1M views</div></div>
+          <div class="feed-card"><div class="feed-emoji">🥟</div><div class="feed-title">家常菜教程</div><div class="feed-meta">2.4M views</div></div>
+          <div class="feed-card"><div class="feed-emoji">💃</div><div class="feed-title">广场舞大妈</div><div class="feed-meta">890K views</div></div>
+        </div>
+      </div>
+      <div class="phone">
+        <div class="phone-label">TIKTOK · USA</div>
+        <div class="phone-screen">
+          <div class="feed-card"><div class="feed-emoji">🏋️</div><div class="feed-title">gym motivation</div><div class="feed-meta">4.1M views</div></div>
+          <div class="feed-card"><div class="feed-emoji">☕</div><div class="feed-title">college vlog</div><div class="feed-meta">2.8M views</div></div>
+          <div class="feed-card"><div class="feed-emoji">🎬</div><div class="feed-title">film analysis</div><div class="feed-meta">1.5M views</div></div>
+          <div class="feed-card"><div class="feed-emoji">🗳️</div><div class="feed-title">political debate</div><div class="feed-meta">3.2M views</div></div>
+          <div class="feed-card"><div class="feed-emoji">🏋️</div><div class="feed-title">gym motivation</div><div class="feed-meta">4.1M views</div></div>
+          <div class="feed-card"><div class="feed-emoji">☕</div><div class="feed-title">college vlog</div><div class="feed-meta">2.8M views</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cover-byline reveal visible delay-4">Jingxiang Xu · Lehigh University</div>
+  </div>
+
+  <div class="scroll-hint">Scroll ↓</div>
+</section>
+
+<!-- ========== SECTION 2: HOOK ========== -->
+<section id="hook">
+  <div class="container">
+    <div class="hook-layout">
+      <div class="hook-text">
+        <p class="reveal">When I moved from China to the U.S., I expected the switch from Douyin to TikTok to be mostly a language thing.</p>
+        <p class="reveal delay-1 emphasis">It wasn't.</p>
+        <p class="reveal delay-2">Same app. Same interface. Same company.</p>
+        <p class="reveal delay-3 final">Two completely different worlds.</p>
+        <p class="reveal delay-4" style="color: var(--text-dim); font-size: clamp(1rem, 1.5vw, 1.3rem);">And nobody told me that was going to happen.</p>
+      </div>
+      <div class="reveal delay-2" style="text-align: center;">
+        <svg viewBox="0 0 400 400" style="width: 100%; max-width: 400px; height: auto;">
+          <defs>
+            <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#2a2a2a" stroke-width="0.5"/>
+            </pattern>
+          </defs>
+          <rect width="400" height="400" fill="url(#grid)"/>
+          <circle cx="120" cy="200" r="50" fill="none" stroke="#f4a261" stroke-width="2"/>
+          <text x="120" y="205" text-anchor="middle" fill="#f4a261" font-family="Inter" font-size="14" font-weight="500">China</text>
+          <circle cx="280" cy="200" r="50" fill="none" stroke="#e63946" stroke-width="2"/>
+          <text x="280" y="205" text-anchor="middle" fill="#e63946" font-family="Inter" font-size="14" font-weight="500">USA</text>
+          <path d="M 170 200 Q 200 120, 230 200" fill="none" stroke="#8a8780" stroke-width="1" stroke-dasharray="4 4"/>
+          <polygon points="225,195 235,200 225,205" fill="#8a8780"/>
+          <text x="200" y="110" text-anchor="middle" fill="#8a8780" font-family="Inter" font-size="11" font-weight="500">same app</text>
+          <text x="200" y="310" text-anchor="middle" fill="#8a8780" font-family="Inter" font-size="11" font-weight="500">different realities</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== SECTION 3: YOU ========== -->
+<section id="you">
+  <div class="container">
+    <h2 class="you-hook reveal">
+      <span class="question">You think this is just my story?</span>
+      <span class="answer">It's happening to you too.</span>
+    </h2>
+
+    <div class="you-body">
+      <p class="reveal delay-1">You spent one night watching film breakdown videos. The next day your feed was film. Film theory, film history, film everything.</p>
+      <p class="reveal delay-2">You listened to three 2015 songs. Overnight Spotify turned into a nostalgia machine.</p>
+      <p class="reveal delay-3"><span class="strong">You didn't choose any of that.</span></p>
+      <p class="reveal delay-4">You clicked a few times. The algorithm decided the rest.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ========== SECTION 4: DATA ========== -->
+<section id="data">
+  <div class="container">
+    <div class="data-hook reveal">The Research Says</div>
+
+    <div class="big-number reveal delay-1">
+      <span id="counter">30</span><span class="unit">studies</span>
+    </div>
+
+    <p class="data-sub reveal delay-2">
+      Analyzed by a 2025 meta-review in <em>Societies</em>.<br>
+      One conclusion.
+    </p>
+
+    <div class="quote-block reveal delay-3">
+      <p class="quote">"User agency is limited by opaque recommender systems."</p>
+      <p class="cite">— Ahmmad et al., 2025</p>
+    </div>
+
+    <p style="margin-top: 3rem; font-family: var(--serif); font-size: clamp(1.1rem, 1.8vw, 1.4rem); color: var(--text-dim); max-width: 640px; margin-left: auto; margin-right: auto;" class="reveal delay-4">
+      Young people know algorithms are shaping what they see.<br>
+      <span style="color: var(--text); font-weight: 700;">They just can't do anything about it.</span>
+    </p>
+  </div>
+</section>
+
+<!-- ========== SECTION 5: TURN ========== -->
+<section id="turn">
+  <div class="container">
+    <h2 class="turn-text reveal">
+      <span class="strike">"There's not enough evidence of harm."</span>
+      The lack of evidence<br>
+      isn't proof there's no problem.
+      <span class="punch">It's proof of the problem.</span>
+    </h2>
+  </div>
+</section>
+
+<!-- ========== SECTION 6: THE FIX (DSA) ========== -->
+<section id="fix">
+  <div class="container">
+    <div class="fix-layout">
+      <div class="fix-text">
+        <div class="kicker reveal">The Fix Already Exists</div>
+        <h2 class="fix-title reveal delay-1">The EU figured this out.<br><span class="muted">The U.S. didn't.</span></h2>
+        <p class="reveal delay-2">In 2022, the European Union passed the Digital Services Act. It requires major platforms to:</p>
+        <ul class="fix-list reveal delay-3">
+          <li>Conduct yearly algorithm risk assessments</li>
+          <li>Open themselves to independent audits</li>
+          <li>Let users opt out of algorithmic feeds</li>
+        </ul>
+        <p class="reveal delay-4 closer">The mechanism exists. It's working. Platforms didn't collapse.</p>
+      </div>
+      <div class="fix-visual reveal delay-2">
+        <svg viewBox="0 0 400 320" xmlns="http://www.w3.org/2000/svg">
+          <!-- EU side -->
+          <g>
+            <rect x="20" y="40" width="160" height="240" rx="6" fill="none" stroke="#f4a261" stroke-width="2"/>
+            <text x="100" y="75" text-anchor="middle" fill="#f4a261" font-family="Inter" font-size="12" font-weight="600">EUROPEAN UNION</text>
+            <text x="100" y="130" text-anchor="middle" fill="#f5f2eb" font-family="Lora" font-size="38" font-weight="700">DSA</text>
+            <text x="100" y="155" text-anchor="middle" fill="#8a8780" font-family="Lora" font-size="12" font-style="italic">since 2022</text>
+            <text x="100" y="195" text-anchor="middle" fill="#f5f2eb" font-family="Inter" font-size="12">✓ Audits</text>
+            <text x="100" y="218" text-anchor="middle" fill="#f5f2eb" font-family="Inter" font-size="12">✓ Opt-out</text>
+            <text x="100" y="241" text-anchor="middle" fill="#f5f2eb" font-family="Inter" font-size="12">✓ Risk reports</text>
+          </g>
+          <!-- US side -->
+          <g>
+            <rect x="220" y="40" width="160" height="240" rx="6" fill="none" stroke="#e63946" stroke-width="2"/>
+            <text x="300" y="75" text-anchor="middle" fill="#e63946" font-family="Inter" font-size="12" font-weight="600">UNITED STATES</text>
+            <text x="300" y="135" text-anchor="middle" fill="#8a8780" font-family="Lora" font-size="32" font-style="italic">no law</text>
+            <text x="300" y="195" text-anchor="middle" fill="#8a8780" font-family="Inter" font-size="12">✗ Audits</text>
+            <text x="300" y="218" text-anchor="middle" fill="#8a8780" font-family="Inter" font-size="12">✗ Opt-out</text>
+            <text x="300" y="241" text-anchor="middle" fill="#8a8780" font-family="Inter" font-size="12">Voluntary only</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== SECTION 7: BUT WHAT ABOUT ME? ========== -->
+<section id="me">
+  <div class="container">
+    <h2 class="me-q reveal">
+      <span class="setup">But I'm a freshman.</span>
+      <span class="setup">I can't pass a law.</span>
+      <span class="punch">So what can I do?</span>
+    </h2>
+  </div>
+</section>
+
+<!-- ========== SECTION 8: STEP 1 — THE SURVEY ========== -->
+<section id="step1">
+  <div class="container">
+    <div class="step-layout">
+      <div class="step-text">
+        <div class="step-number reveal">01</div>
+        <h2 class="step-title reveal delay-1">Start in your own dorm.</h2>
+        <p class="reveal delay-2">A 2020 Project Information Literacy report surveyed undergraduates at eight U.S. colleges. Most students know algorithms shape what they see. Most also feel resigned to it.</p>
+        <p class="reveal delay-3">That's the national picture. <span class="strong">No one has it for Lehigh.</span></p>
+        <p class="reveal delay-4">A Google Form. The campus Instagram. GroupMe. A write-up in <em>The Brown and White</em>. A few weeks of follow-up.</p>
+        <p class="reveal delay-4 highlight">Reading a national statistic about algorithm opacity is easy to brush off. Seeing your roommate admit they can't tell why half their videos show up is harder to ignore.</p>
+      </div>
+      <div class="step-visual reveal delay-2">
+        <div class="form-mockup">
+          <div class="form-header">
+            <div class="form-dot"></div>
+            <div class="form-dot"></div>
+            <div class="form-dot"></div>
+            <div class="form-url">forms.google.com/lehigh-algorithm-survey</div>
+          </div>
+          <div class="form-body">
+            <div class="form-title">Lehigh Algorithm Survey</div>
+            <div class="form-sub">~3 min · for Lehigh undergrads</div>
+            <div class="form-q">
+              <div class="form-q-num">Q1</div>
+              <div class="form-q-text">Do you know why specific videos appear in your TikTok or Instagram feed?</div>
+              <div class="form-options">
+                <div class="form-opt">○ Yes, usually</div>
+                <div class="form-opt">○ Sometimes</div>
+                <div class="form-opt selected">● Almost never</div>
+              </div>
+            </div>
+            <div class="form-q">
+              <div class="form-q-num">Q2</div>
+              <div class="form-q-text">When was the last time you actively chose to follow a new account?</div>
+              <div class="form-options">
+                <div class="form-opt">○ This week</div>
+                <div class="form-opt">○ This month</div>
+                <div class="form-opt">○ I don't remember</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== SECTION 9: STEP 2 — LITERACY WEEK ========== -->
+<section id="step2">
+  <div class="container">
+    <div class="step-layout reverse">
+      <div class="step-visual reveal delay-2">
+        <div class="poster-mockup">
+          <div class="poster-tag">LEHIGH UNIVERSITY · SPRING</div>
+          <div class="poster-title">Algorithm<br>Literacy<br><span class="poster-week">Week</span></div>
+          <div class="poster-line"></div>
+          <div class="poster-events">
+            <div class="poster-event">
+              <span class="day">MON</span>
+              <span class="event">Panel · How algorithms actually work (CS faculty)</span>
+            </div>
+            <div class="poster-event">
+              <span class="day">TUE</span>
+              <span class="event">Talk · Information environments (Comm faculty)</span>
+            </div>
+            <div class="poster-event">
+              <span class="day">WED</span>
+              <span class="event">Discussion · Autonomy & agency (Philosophy)</span>
+            </div>
+            <div class="poster-event">
+              <span class="day">THU</span>
+              <span class="event">Workshop · Reading your own feed (Writing)</span>
+            </div>
+            <div class="poster-event">
+              <span class="day">FRI</span>
+              <span class="event">Film screening + open mic</span>
+            </div>
+          </div>
+          <div class="poster-foot">Free · open to all students</div>
+        </div>
+      </div>
+      <div class="step-text">
+        <div class="step-number reveal">02</div>
+        <h2 class="step-title reveal delay-1">Make it visible to the rest of campus.</h2>
+        <p class="reveal delay-2">Panels with Lehigh's own CS, Communication, Philosophy, and Writing faculty. A film screening. A workshop on reading your own feed.</p>
+        <p class="reveal delay-3">A week where the question gets asked out loud.</p>
+        <p class="reveal delay-4 highlight">The mechanism isn't that one week of events changes anyone's mind. It's that the topic stops being invisible.</p>
+        <p class="reveal delay-4">PIL found that conversations about algorithms almost never happen in classrooms, even ones about media and information. Just making sure the question gets asked, on our own campus, is itself a form of the transparency this argument has been about.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== SECTION 10: CLOSE ========== -->
+<section id="close">
+  <div class="container">
+    <div class="close-text">
+      <p class="reveal">Douyin and TikTok showed me two different worlds.</p>
+      <p class="reveal delay-1 italic">That part was interesting, honestly.</p>
+      <p class="reveal delay-2">What bothers me is that I had no idea it was happening,</p>
+      <p class="reveal delay-3">and the people responsible for it</p>
+      <p class="reveal delay-3 strikethrough">had no intention of telling me.</p>
+    </div>
+    <div class="close-final reveal delay-4">
+      <p class="close-final-line">The first step to changing that</p>
+      <p class="close-final-punch">is noticing it at all.</p>
+    </div>
+    <div class="close-credit reveal delay-4">
+      <div class="credit-line">Jingxiang Xu · WRT 002 · Spring 2026 · Lehigh University</div>
+      <div class="credit-sources">
+        Sources: Ahmmad et al. (2025) · Bruns (2019) · European Commission (2022) · Head, Fister & MacMillan (2020) · Pariser (2011)
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  // Scroll progress bar
+  const progress = document.getElementById('progress');
+  window.addEventListener('scroll', () => {
+    const scrolled = window.scrollY;
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    progress.style.width = (scrolled / max * 100) + '%';
+  });
+
+  // Intersection Observer for reveals
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.15 });
+
+  document.querySelectorAll('.reveal:not(.visible)').forEach(el => observer.observe(el));
+
+  // Animated counter
+  const counter = document.getElementById('counter');
+  let counted = false;
+  const counterObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting && !counted) {
+        counted = true;
+        let n = 0;
+        const target = 30;
+        const interval = setInterval(() => {
+          n++;
+          counter.textContent = n;
+          if (n >= target) clearInterval(interval);
+        }, 50);
+      }
+    });
+  }, { threshold: 0.5 });
+  counterObserver.observe(counter);
+</script>
+
+</body>
+</html>
